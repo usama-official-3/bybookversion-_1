@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import {
   AnimatePresence,
   MotionConfig,
@@ -85,6 +85,10 @@ function SafeImage({ src, alt, className = "", fallbackLabel }: SafeImageProps) 
 
 function BrandLogo({ variant = "dark" }: { variant?: "dark" | "light" }) {
   const isDark = variant === "dark";
+  const uid = useId().replace(/:/g, "");
+  const outerId = `shieldOuter-${uid}`;
+  const innerId = `shieldInner-${uid}`;
+  const orbitId = `orbitRing-${uid}`;
 
   return (
     <a
@@ -102,7 +106,7 @@ function BrandLogo({ variant = "dark" }: { variant?: "dark" | "light" }) {
       >
         <defs>
           <linearGradient
-            id="shieldOuter"
+            id={outerId}
             x1="10"
             y1="6"
             x2="38"
@@ -114,7 +118,7 @@ function BrandLogo({ variant = "dark" }: { variant?: "dark" | "light" }) {
             <stop offset="100%" stopColor="#1D4ED8" />
           </linearGradient>
           <linearGradient
-            id="shieldInner"
+            id={innerId}
             x1="24"
             y1="9"
             x2="24"
@@ -125,7 +129,7 @@ function BrandLogo({ variant = "dark" }: { variant?: "dark" | "light" }) {
             <stop offset="100%" stopColor="#0F172A" />
           </linearGradient>
           <linearGradient
-            id="orbitRing"
+            id={orbitId}
             x1="4"
             y1="20"
             x2="44"
@@ -141,11 +145,11 @@ function BrandLogo({ variant = "dark" }: { variant?: "dark" | "light" }) {
         {/* Shield Body */}
         <path
           d="M24 5.5L39 11.2V22.8C39 32.3 32.5 39.8 24 42.8C15.5 39.8 9 32.3 9 22.8V11.2L24 5.5Z"
-          fill="url(#shieldOuter)"
+          fill={`url(#${outerId})`}
         />
         <path
           d="M24 8.8L35.8 13.3V22.5C35.8 30.1 30.6 36.2 24 38.8C17.4 36.2 12.2 30.1 12.2 22.5V13.3L24 8.8Z"
-          fill="url(#shieldInner)"
+          fill={`url(#${innerId})`}
         />
 
         {/* Glossy Checkmark */}
@@ -167,7 +171,7 @@ function BrandLogo({ variant = "dark" }: { variant?: "dark" | "light" }) {
         {/* Orbital Swoosh */}
         <path
           d="M6.5 22.5C3.8 27.5 11.2 34.4 23.5 35.6C35.8 36.8 44.6 31.6 42.2 25.4"
-          stroke="url(#orbitRing)"
+          stroke={`url(#${orbitId})`}
           strokeWidth="2.4"
           strokeLinecap="round"
         />
@@ -627,7 +631,7 @@ export default function BayBookedLanding() {
               {/* Center Links */}
               <nav
                 aria-label="Primary"
-                className="hidden md:flex items-center gap-6 lg:gap-8"
+                className="hidden lg:flex items-center gap-6 xl:gap-8"
               >
                 <a
                   href="#how-it-works"
@@ -750,7 +754,7 @@ export default function BayBookedLanding() {
                   onClick={() => setMobileMenuOpen((v) => !v)}
                   aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                   aria-expanded={mobileMenuOpen}
-                  className="md:hidden inline-flex items-center justify-center rounded-xl min-h-[44px] min-w-[44px] text-white border border-white/15 bg-white/[0.05] hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-blue-400"
+                  className="lg:hidden inline-flex items-center justify-center rounded-xl min-h-[44px] min-w-[44px] text-white border border-white/15 bg-white/[0.05] hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-blue-400"
                 >
                   {mobileMenuOpen ? (
                     <X className="w-5 h-5" />
@@ -769,7 +773,7 @@ export default function BayBookedLanding() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.2 }}
-                  className="md:hidden pb-4"
+                  className="lg:hidden pb-4"
                 >
                   <div className="rounded-2xl bg-[#101A2F] border border-white/10 p-3 flex flex-col gap-1 text-sm font-semibold text-slate-200 shadow-2xl">
                     {[
