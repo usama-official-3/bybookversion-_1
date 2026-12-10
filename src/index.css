@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --breakpoint-xs: 340px;
+  --breakpoint-sm: 650px;
+  --breakpoint-sm-wide: 660px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1500px;
+  --breakpoint-3xl: 1600px;
+  --breakpoint-4xl: 2000px;
+  --breakpoint-5xl: 2400px;
+  --breakpoint-6xl: 2800px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: linear-gradient(180deg, #dcebff 0%, #eff5ff 38%, #f5f8ff 72%, #e4edfd 100%);
+    color: #0b1528;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Fluid Container: 340px -> 650px -> 660px -> 768px -> 1024px -> 1200px -> 1500px -> 1600px -> 2000px -> 2400px -> 2800px */
+.bay-container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+  max-width: 1260px;
+}
+
+@media (min-width: 340px) {
+  .bay-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@media (min-width: 650px) {
+  .bay-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 660px) {
+  .bay-container {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .bay-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bay-container {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .bay-container {
+    max-width: 1200px;
+  }
+}
+
+@media (min-width: 1500px) {
+  .bay-container {
+    max-width: 1380px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .bay-container {
+    max-width: 1480px;
+  }
+}
+
+@media (min-width: 2000px) {
+  .bay-container {
+    max-width: 1760px;
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+  }
+}
+
+@media (min-width: 2400px) {
+  .bay-container {
+    max-width: 2060px;
+    padding-left: 4.5rem;
+    padding-right: 4.5rem;
+  }
+}
+
+@media (min-width: 2800px) {
+  .bay-container {
+    max-width: 2360px;
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+}
+
+.hero-title {
+  font-size: clamp(1.9rem, 3.85vw, 4.45rem);
+  line-height: 1.07;
+  text-wrap: balance;
+}
+
+.section-title {
+  font-size: clamp(1.55rem, 2.65vw, 3.15rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* Luxury Frosted Glass Surfaces with Top Specular Edge */
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 44px -16px rgba(24, 84, 210, 0.14);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 10px 30px -10px rgba(29, 107, 255, 0.14);
+}
+
+.btn-ai-gradient {
+  background: linear-gradient(95deg, #1d74ff 0%, #4f46e5 52%, #7c3aed 100%);
+  background-size: 180% 180%;
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background-position 0.35s ease;
+}
+
+.btn-ai-gradient:hover {
+  background-position: right center;
+  box-shadow: 0 16px 36px -6px rgba(79, 70, 229, 0.52);
+  transform: translateY(-2px);
+}
+
+.btn-ai-gradient:active {
+  transform: translateY(0);
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmerSweep 3.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-shimmer {
+    animation: none;
+  }
+}
